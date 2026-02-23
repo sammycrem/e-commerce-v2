@@ -68,8 +68,8 @@ window.addEventListener('DOMContentLoaded', async () => {
       const imageUrl = (p.images && p.images.length) ? getBigUrl(p.images[0].url) : '/static/img/placeholder.webp';
 
       card.innerHTML = `
-        <div class="product-image-container">
-          <img src="${imageUrl}" class="card-img-top" alt="${p.name}">
+        <div class="product-image-container ratio ratio-1x1 bg-light">
+          <img src="${imageUrl}" class="card-img-top object-fit-cover" alt="${p.name}">
           <div class="product-overlay">
             <a href="/product/${p.product_sku}" class="btn btn-light rounded-pill px-4 fw-bold shadow-sm">View Details</a>
           </div>
@@ -78,16 +78,16 @@ window.addEventListener('DOMContentLoaded', async () => {
              ${(p.stock_quantity !== undefined && p.stock_quantity <= 5) ? '<span class="badge bg-danger rounded-pill shadow-sm">Low Stock</span>' : ''}
           </div>
         </div>
-        <div class="p-3 d-flex flex-column h-100 justify-content-between">
+        <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
           <div>
             <h3 class="h5 fw-bold mb-2 text-truncate-2">
               <a href="/product/${p.product_sku}" class="text-dark text-decoration-none hover-primary">${p.name}</a>
             </h3>
           </div>
           <div class="d-flex justify-content-between align-items-center mt-auto">
-            <span class="h5 fw-bold text-primary mb-0 product-price" data-base-price-cents="${p.base_price_cents}">${window.appConfig.currencySymbol}${(p.base_price_cents/100).toFixed(2)}</span>
-            <a href="/product/${p.product_sku}" class="btn btn-primary btn-sm rounded-circle" style="width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;">
-              <i class="bi bi-plus-lg"></i>
+            <span class="h5 fw-bold text-orange mb-0 product-price" data-base-price-cents="${p.base_price_cents}">${window.appConfig.currencySymbol}${(p.base_price_cents/100).toFixed(2)}</span>
+            <a href="/product/${p.product_sku}" class="btn btn-primary btn-sm rounded-circle" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+              <i class="bi bi-cart-plus"></i>
             </a>
           </div>
         </div>
