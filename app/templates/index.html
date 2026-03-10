@@ -5,6 +5,53 @@
 {% block head %}
 {{ super() }}
 <meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<style>
+    .fw-extrabold { font-weight: 800; }
+    .opacity-90 { opacity: 0.9; }
+
+    .hover-scale {
+        transition: transform 0.3s ease;
+    }
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+
+    .category-card {
+        cursor: pointer;
+    }
+    .category-card img {
+        transition: transform 0.5s ease;
+    }
+    .category-card:hover img {
+        transform: scale(1.1);
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .product-card {
+        min-height: 420px;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .text-orange {
+        color: #ff5722 !important;
+    }
+
+    .h5 {
+        font-size: 1.2rem;
+    }
+
+    .fw-bold {
+        font-weight: 600 !important;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -180,47 +227,4 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/index.js') }}" defer></script>
-{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-<style>
-    .fw-extrabold { font-weight: 800; }
-    .opacity-90 { opacity: 0.9; }
-
-    .hover-scale {
-        transition: transform 0.3s ease;
-    }
-    .hover-scale:hover {
-        transform: scale(1.05);
-    }
-
-    .category-card {
-        cursor: pointer;
-    }
-    .category-card img {
-        transition: transform 0.5s ease;
-    }
-    .category-card:hover img {
-        transform: scale(1.1);
-    }
-
-    .product-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 2rem;
-    }
-
-    .product-card {
-        height: 320px;
-    }
-
-    .h5 {
-        font-size: 1.2rem;
-    }
-
-    .fw-bold {
-        font-weight: 600 !important;
-    }
-</style>
 {% endblock %}
